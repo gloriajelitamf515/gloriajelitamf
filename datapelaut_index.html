@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulir Data Pelaut</title>
+    <style>
+        body { font-family: Arial, sans-serif; background-color: #f4f7f6; padding: 20px; }
+        .container { max-width: 500px; background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); margin: auto; }
+        h2 { text-align: center; color: #0056b3; }
+        input, select, textarea { width: 100%; padding: 10px; margin: 10px 0; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box; }
+        button { width: 100%; padding: 10px; background-color: #0056b3; color: white; border: none; border-radius: 4px; cursor: pointer; }
+        button:hover { background-color: #004494; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Input Data Pelaut</h2>
+    <form id="formPelaut">
+        <input type="text" name="nama" placeholder="Nama Lengkap" required>
+        <input type="text" name="id_pelaut" placeholder="Nomor ID Pelaut" required>
+        <input type="number" name="umur" placeholder="Umur" required>
+        <textarea name="alamat" placeholder="Alamat Domisili" required></textarea>
+        <input type="text" name="ijasah" placeholder="Ijazah Laut Terakhir (Misal: ANT-III)" required>
+        <input type="text" name="pengalaman" placeholder="Pengalaman Berlayar Terakhir" required>
+        <button type="submit" id="btnSubmit">Kirim Data</button>
+    </form>
+</div>
+
+<script>
+    const scriptURL = 'https://script.google.com/macros/s/AKfycbwWKli9JM8hoZab3WryjBhoz6ebY5HBFEGDHGwgyhTZIPFC4j1AtJcpUvmlpw7f2lnv/exec'; // <--- GANTI INI
+    const form = document.getElementById('formPelaut');
+    const btn = document.getElementById('btnSubmit');
+
+    form.addEventListener('submit', e => {
+        e.preventDefault();
+        btn.disabled = true;
+        btn.innerText = "Sedang Mengirim...";
+
+        fetch(scriptURL, { method: 'POST', body: new FormData(form)})
+            .then(response => {
+                alert("Data Berhasil Terkirim!");
+                btn.disabled = false;
+                btn.innerText = "Kirim Data";
+                form.reset();
+            })
+            .catch(error => {
+                alert("Gagal mengirim data!");
+                console.error('Error!', error.message);
+                btn.disabled = false;
+                btn.innerText = "Kirim Data";
+            });
+    });
+</script>
+
+</body>
+</html>
